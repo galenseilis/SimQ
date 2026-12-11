@@ -3,7 +3,7 @@ name = "SimQ"
 version = "0.1.1"
 description = "A SimPy-based queueing network simulation tool."
 authors = [
-    {name = "galenseilis", email = "galen.seilis@seilis.ca"},
+    {name = "galenseilis"},
 ]
 dependencies = [
     "simpy>=4.1.1",
