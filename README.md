@@ -50,3 +50,27 @@ _ = env.run(until=SIMULATION_TIME)
 for entry in system.event_log:
     print(entry)
 ```
+
+# Routing between nodes
+
+A node's `routing_strategy` is called after service and receives
+`(customer_id, current_node, network)`. Set it to `None` (or use
+`leave_router`) to send every customer out of the network.
+
+`probability_router` chooses the next destination from a mapping of node names
+to non-negative weights. The special destination `"exit"` ends the customer's
+path. Bind the probabilities with `functools.partial`:
+
+```python
+from functools import partial
+
+from simq.routers import probability_router
+
+queue1.routing_strategy = partial(
+    probability_router,
+    probs={"Queue 2": 0.7, "exit": 0.3},
+)
+```
+
+Weights are normalised, so they need not sum to one. A destination that is not
+`"exit"` must name a node in the network.
