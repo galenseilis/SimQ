@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Generator
-from typing import Any, Callable, Self
+from typing import Any, Callable
 
 import simpy
 
@@ -17,7 +17,7 @@ class Node:
         inter_arrival_dist: dists.Distribution,
         service_time_dist: dists.Distribution,
         routing_strategy: Callable[
-            [int, Self, Network], Generator[Any, Any, Any] | None
+            [int, "Node", "Network"], Generator[Any, Any, Any] | None
         ]
         | None = None,
     ):
@@ -29,7 +29,7 @@ class Node:
         self.service_time_dist: dists.Distribution = service_time_dist
         # WARN: routing_strategy type annotation may not be right.
         self.routing_strategy: (
-            Callable[[int, Self, Network], Generator[Any, Any, Any] | None] | None
+            Callable[[int, "Node", "Network"], Generator[Any, Any, Any] | None] | None
         ) = routing_strategy
 
     def _log_customer_action(
